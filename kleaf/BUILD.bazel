@@ -1037,3 +1037,21 @@ py_library(
     srcs = ["bazelrc_writer.py"],
     imports = ["."],
 )
+
+string_flag(
+    name = "socrepo",
+    build_setting_default = "false",
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "socrepo_false",
+    flag_values = {":socrepo": "false"},
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "socrepo_true",
+    flag_values = {":socrepo": "true"},
+    visibility = ["//visibility:public"],
+)
